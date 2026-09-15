@@ -1,5 +1,5 @@
 import React from "react";
-import Setup from "./projects/14-cart/Setup";
+import Setup from "./projects/15-cocktails/Setup";
 
 function App() {
   return(

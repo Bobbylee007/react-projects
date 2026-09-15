@@ -1,8 +1,8 @@
 import React from 'react'
 import { useGlobalContext } from './context'
 
-const CartItem = ({id, img, title, price, amount}) => {
-  const {remove,increase, decrease} = useGlobalContext()
+const CartItem = ({id, img, title, price, amount, }) => {
+  const { remove, increase, decrease, toggleAmount } = useGlobalContext();
   return (
     <div className="cart-item">
       <div className='cart-title'>
@@ -19,7 +19,7 @@ const CartItem = ({id, img, title, price, amount}) => {
       
       <div>
         {/* increase amount */}
-        <button className="amount-btn" onClick={() => increase(id)}>
+        <button className="amount-btn" onClick={() => toggleAmount(id, 'increase')}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -38,7 +38,7 @@ const CartItem = ({id, img, title, price, amount}) => {
         {/* amount */}
         <p className="amount-btn">{amount}</p>
         {/* decrease amount */}
-        <button className="amount-btn" onClick={() => decrease(id)}>
+        <button className="amount-btn" onClick={() => toggleAmount(id, 'decrease')}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
